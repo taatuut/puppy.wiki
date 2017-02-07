@@ -933,7 +933,7 @@ Dynatrace Client
 ----------------
 
 | 1 Transaction Flow                              |
-| ![Transaction Flow](/wiki/media/0b75184589a8410aae074d01644678db.png) |
+| ![Transaction Flow](/puppy/wiki/media/0b75184589a8410aae074d01644678db.png) |
 |                                                 |
 | 2 Visits                                        |
 |                                                 |
