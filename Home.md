@@ -69,7 +69,7 @@ Puppy is a MarkLogic Slush application on a MarkLogic 8.0-6.1 three node CentOS
 
 Puppy ingests and enriches data real-time using the JSON stream from Dynatrace
 AppMon on easyTravel demo application, then makes it accessible through search
-\<TODO: and map\> interface.
+and map interface.
 
 <https://github.com/grtjn/mlvagrant>
 
