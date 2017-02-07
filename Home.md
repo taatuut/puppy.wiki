@@ -934,7 +934,6 @@ Dynatrace Client
 ----------------
 
 | 1 Transaction Flow                              |
-|-------------------------------------------------|
 |                                                 |
 | 2 Visits                                        |
 |                                                 |
@@ -943,7 +942,6 @@ Dynatrace Client
 | 4 Drill down to User Action Purepaths           |
 |                                                 |
 | 5 User Action PurePath and Details              |
-| [./media/image22.png](./media/image22.png)      |
 |                                                 |
 | 6 Transaction Flow for single PurePath          |
 |                                                 |
