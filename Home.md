@@ -902,7 +902,6 @@ easyTravel User Journey
 -----------------------
 
 | 1 Homepage  |   |
-|-------------|---|
 |             |   |
 | 2 Login     |   |
 |             |   |
@@ -934,6 +933,7 @@ Dynatrace Client
 ----------------
 
 | 1 Transaction Flow                              |
+| ![](media/0b75184589a8410aae074d01644678db.png) |
 |                                                 |
 | 2 Visits                                        |
 |                                                 |
