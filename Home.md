@@ -344,16 +344,27 @@ Changed ‘route.config.js’ in /ui/app/route/
 Added:
 
 `.state('root.mapview', {`
+
 `url: '/mapview',`
+
 `templateUrl: 'app/mapview/index.html',`
+
 `controller: 'MapviewCtrl',`
+
 `controllerAs: 'ctrl',`
+
 `navLabel: {`
+
 `text: 'Map',`
+
 `area: 'dashboard',`
+
 `navClass: 'fa-search'`
+
 `}`
+
 `})`
+
 
 *Above changes are not used to display map.*
 
@@ -361,9 +372,9 @@ Changed ‘root.module.js’ in /ui/app/route/
 
 Added:
 
-'ml.google-maps',
+`'ml.google-maps',`
 
-'ml.highcharts',
+`'ml.highcharts',`
 
 Changed ‘search.controller.js’ in /ui/app/search/
 
@@ -373,11 +384,12 @@ Changed ‘app.js’ in /ui/app/
 
 Added:
 
-angular.module('mapview', [
+`angular.module('mapview', [`
 
-'ml.google-maps'
+`'ml.google-maps'`
 
-]);
+`]);`
+
 
 *Above changes are not used to display map.*
 
@@ -390,11 +402,11 @@ Command ‘bower install ml-google-maps-ng’ added script and references to
 
 Added manually:
 
-\<style type="text/css"\>
+`\<style type="text/css"\>`
 
-.map-canvas { height: 400px !important; }
+`.map-canvas { height: 400px !important; }`
 
-\</style\>
+`\</style\>`
 
 *Moved style to main.less*
 
@@ -410,18 +422,18 @@ Added tabset, map and charts components.
 
 Replaced:
 
-\<ml-facets class="col-md-3 right-col" facets="ctrl.response.facets"
-toggle="ctrl.toggleFacet(facet, value)"
-active-facets="ctrl.mlSearch.activeFacets"
-negate="ctrl.toggleNegatedFacet(facet,value)"\>\</ml-facets\>
+`\<ml-facets class="col-md-3 right-col" facets="ctrl.response.facets"`
+`toggle="ctrl.toggleFacet(facet, value)"`
+`active-facets="ctrl.mlSearch.activeFacets"`
+`negate="ctrl.toggleNegatedFacet(facet,value)"\>\</ml-facets\>`
 
 With:
 
-\<ml-facets class="col-md-3 right-col" facets="ctrl.response.facets"
-toggle="ctrl.toggleFacet(facet, value)"
-active-facets="ctrl.mlSearch.activeFacets"
-negate="ctrl.toggleNegatedFacet(facet,value)"
-show-more="ctrl.showMoreFacets(facet, facetName, 5)"\>\</ml-facets\>
+`\<ml-facets class="col-md-3 right-col" facets="ctrl.response.facets"`
+`toggle="ctrl.toggleFacet(facet, value)"`
+`active-facets="ctrl.mlSearch.activeFacets"`
+`negate="ctrl.toggleNegatedFacet(facet,value)"`
+`show-more="ctrl.showMoreFacets(facet, facetName, 5)"\>\</ml-facets\>`
 
 In order to display link to show more facets when clicked.
 
@@ -429,36 +441,37 @@ Changed file ‘search-results.html’ in /ui/app/search
 
 Replaced original content with:
 
-\<div ng-repeat="result in results"\>
+`\<div ng-repeat="result in results"\>`
 
-\<h4\>
+`\<h4\>`
 
-\<a ui-sref="root.view({uri: result.uri})"\>{{
-result.extracted.content[0].data.visitTag }}\</a\>
+`\<a ui-sref="root.view({uri: result.uri})"\>{{`
+`result.extracted.content[0].data.visitTag }}\</a\>`
 
-\</h4\>
+`\</h4\>`
 
-\<div\>User experience: {{ result.extracted.content[0].data.userExperience
-}}\</div\>
+`\<div\>User experience: {{ result.extracted.content[0].data.userExperience`
+`}}\</div\>`
 
-\<div class="matches"\>
+`\<div class="matches"\>`
 
-\<div class="match" ng-repeat="match in result.matches"\>
+`\<div class="match" ng-repeat="match in result.matches"\>`
 
-\<em ng-repeat="text in match['match-text'] track by \$index"\>
+`\<em ng-repeat="text in match['match-text'] track by \$index"\>`
 
-\<span ng-class="{ highlight: !!text.highlight }"\>{{ text.highlight \|\| text
-}}\</span\>
+`\<span ng-class="{ highlight: !!text.highlight }"\>{{ text.highlight \|\| text`
 
-\</em\>
+`}}\</span\>`
 
-\</div\>
+`\</em\>`
 
-\</div\>
+`\</div\>`
 
-\<hr/\>
+`\</div\>`
 
-\</div\>
+`\<hr/\>`
+
+`\</div\>`
 
 In order to display User Experience and Vistor name
 
@@ -468,44 +481,44 @@ File main.less
 
 Uncommented:
 
-/\* MLU design \*/
+`/\* MLU design \*/`
 
-\@import "mlu.less";
+`\@import "mlu.less";`
 
 Added:
 
-.map-canvas { height: 400px !important; }
+`.map-canvas { height: 400px !important; }`
 
 File mlu.less
 
-.powered {
+`.powered {`
 
-background: transparent url(/images/dynatrace\_web.png) no-repeat scroll 10px
-10px;
+`background: transparent url(/images/dynatrace\_web.png) no-repeat scroll 10px`
+`10px;`
 
-}
+`}`
 
-h1\#logo {
+`h1\#logo {`
 
-text-indent: 100%;
+`text-indent: 100%;`
 
-white-space: nowrap;
+`white-space: nowrap;`
 
-overflow: hidden;
+`overflow: hidden;`
 
-background: url('/images/easytravel-small.png') no-repeat;
+`background: url('/images/easytravel-small.png') no-repeat;`
 
-background-size: contain;
+`background-size: contain;`
 
-min-height: 30px;
+`min-height: 30px;`
 
-height: 30px;
+`height: 30px;`
 
-margin: 0.3em 0;
+`margin: 0.3em 0;`
 
-width: 160px;
+`width: 160px;`
 
-}
+`}`
 
 ### Images
 
@@ -520,173 +533,173 @@ In the CRM dummy app
 
 Created file crm.php
 
-\<?php
+`\<?php`
 
-// Provides CRM data based on the unique user id
+`// Provides CRM data based on the unique user id`
 
-include "includes/Array2XML.php";
+`include "includes/Array2XML.php";`
 
-function my\_static\_number(\$a, \$b, \$str) {
+`function my\_static\_number(\$a, \$b, \$str) {`
 
-\$hash = substr(hash('crc32', \$str), 0, 2); // effectively produces a number
-between 0 and 255
+`\$hash = substr(hash('crc32', \$str), 0, 2); // effectively produces a number`
+`between 0 and 255`
 
-\$dec = hexdec(\$hash);
+`\$dec = hexdec(\$hash);`
 
-\$base = \$b + 1 - \$a;
+`\$base = \$b + 1 - \$a;`
 
-return \$a + \$dec % \$base;
+`return \$a + \$dec % \$base;`
 
-}
+`}`
 
-function getAge(\$str) {
+`function getAge(\$str) {`
 
-\$minage = 18;
+`\$minage = 18;`
 
-\$maxage = 105;
+`\$maxage = 105;`
 
-return my\_static\_number(\$minage,\$maxage,\$str);
+`return my\_static\_number(\$minage,\$maxage,\$str);`
 
-}
+`}`
 
-function getLat(\$str) {
+`function getLat(\$str) {`
 
-\$minage = 50.7 \* 100;
+`\$minage = 50.7 \* 100;`
 
-\$maxage = 53.6 \* 100;
+`\$maxage = 53.6 \* 100;`
 
-return my\_static\_number(\$minage,\$maxage,\$str) / 100;
+`return my\_static\_number(\$minage,\$maxage,\$str) / 100;`
 
-}
+`}`
 
-function getLon(\$str) {
+`function getLon(\$str) {`
 
-\$minage = 3.6 \* 100;
+`\$minage = 3.6 \* 100;`
 
-\$maxage = 7.1 \* 100;
+`\$maxage = 7.1 \* 100;`
 
-return my\_static\_number(\$minage,\$maxage,\$str) / 100;
+`return my\_static\_number(\$minage,\$maxage,\$str) / 100;`
 
-}
+`}`
 
-function getGender(\$int) {
+`function getGender(\$int) {`
 
-\$gender = "F";
+`\$gender = "F";`
 
-if (\$int % 2 == 0) {
+`if (\$int % 2 == 0) {`
 
-\$gender = "M";
+`\$gender = "M";`
 
-}
+`}`
 
-return \$gender;
+`return \$gender;`
 
-}
+`}`
 
-function getIncome(\$age,\$gender) {
+`function getIncome(\$age,\$gender) {`
 
-\$income = \$age \* 1234;
+`\$income = \$age \* 1234;`
 
-if (\$gender == "F") {
+`if (\$gender == "F") {`
 
-\$income = \$income \* 2;
+`\$income = \$income \* 2;`
 
-}
+`}`
 
-return \$income;
+`return \$income;`
 
-}
+`}`
 
-function getLocation(\$name) {
+`function getLocation(\$name) {`
 
-\$lat = getLat(\$name);
+`\$lat = getLat(\$name);`
 
-\$lon = getLon(\$name);
+`\$lon = getLon(\$name);`
 
-//return array("lat" =\> \$lat, "lon" =\> \$lon);
+`//return array("lat" =\> \$lat, "lon" =\> \$lon);`
 
-return implode('%20', array(strval(\$lat),strval(\$lon)));
+`return implode('%20', array(strval(\$lat),strval(\$lon)));`
 
-}
+`}`
 
-function getTrans(\$value, \$key) {
+`function getTrans(\$value, \$key) {`
 
-echo '\&trans:'.\$key.'='.\$value;
+`echo '\&trans:'.\$key.'='.\$value;`
 
-}
+`}`
 
-function createOutput(\$array,\$format) {
+`function createOutput(\$array,\$format) {`
 
-\$output = json\_encode(\$array);
+`\$output = json\_encode(\$array);`
 
-if (\$format == "xml") {
+`if (\$format == "xml") {`
 
-Array2XML::init('1.0','UTF-8'); // version, encoding
+`Array2XML::init('1.0','UTF-8'); // version, encoding`
 
-\$xml = Array2XML::createXML('crm', \$array); // root node, data array
+`\$xml = Array2XML::createXML('crm', \$array); // root node, data array`
 
-\$output = \$xml-\>saveXML();
+`\$output = \$xml-\>saveXML();`
 
-}
+`}`
 
-if (\$format == "csv") {
+`if (\$format == "csv") {`
 
-\$file = fopen('php://temp/maxmemory:'. (2\*1024\*1024), 'r+');
+`\$file = fopen('php://temp/maxmemory:'. (2\*1024\*1024), 'r+');`
 
-fputcsv(\$file, \$array);
+`fputcsv(\$file, \$array);`
 
-rewind(\$file);
+`rewind(\$file);`
 
-\$output = stream\_get\_contents(\$file);
+`\$output = stream\_get\_contents(\$file);`
 
-fclose(\$file);
+`fclose(\$file);`
 
-}
+`}`
 
-if (\$format == 'trans') {
+`if (\$format == 'trans') {`
 
-\$output = '';
+`\$output = '';`
 
-array\_walk\_recursive(\$array, 'getTrans');
+`array\_walk\_recursive(\$array, 'getTrans');`
 
-}
+`}`
 
-return \$output;
+`return \$output;`
 
-}
+`}`
 
-parse\_str(\$\_SERVER['QUERY\_STRING']);
+`parse\_str(\$\_SERVER['QUERY\_STRING']);`
 
-\$array = array();
+`\$array = array();`
 
-if (isset(\$name)) {
+`if (isset(\$name)) {`
 
-\$age = getAge(\$name);
+`\$age = getAge(\$name);`
 
-\$gender = getGender(\$age);
+`\$gender = getGender(\$age);`
 
-\$income = getIncome(\$age,\$gender);
+`\$income = getIncome(\$age,\$gender);`
 
-\$lat = getLat(\$name);
+`\$lat = getLat(\$name);`
 
-\$lon = getLon(\$name);
+`\$lon = getLon(\$name);`
 
-\$location = getLocation(\$name);
+`\$location = getLocation(\$name);`
 
-\$array = array("name" =\> \$name, "age" =\> \$age, "gender" =\> \$gender,
-"income" =\> \$income, "location" =\> \$location);
+`\$array = array("name" =\> \$name, "age" =\> \$age, "gender" =\> \$gender,`
+`"income" =\> \$income, "location" =\> \$location);`
 
-}
+`}`
 
-if (!isset(\$format)) {
+`if (!isset(\$format)) {`
 
-\$format = "json";
+`\$format = "json";`
 
-}
+`}`
 
-echo createOutput(\$array,\$format);
+`echo createOutput(\$array,\$format);`
 
-?\>
+`?\>`
 
 <http://127.0.0.1:18080/crm.php?name=donald_trump>
 
@@ -697,166 +710,166 @@ In the save JSON app
 
 Created file savejson.php
 
-\<?php
+`\<?php`
 
-set\_time\_limit(5);
+`set\_time\_limit(5);`
 
-// Receives Dynatrace PureLytics JSON stream input. Does it matter if it comes
-from POST or PUT or ...?
+`// Receives Dynatrace PureLytics JSON stream input. Does it matter if it comes`
+`from POST or PUT or ...?`
 
-\$input = \@file\_get\_contents('php://input');
+`\$input = \@file\_get\_contents('php://input');`
 
-\$pf = '/uem/';
+`\$pf = '/uem/';`
 
-\$xt = '.txt';
+`\$xt = '.txt';`
 
-\$ct = 'text/plain';
+`\$ct = 'text/plain';`
 
-// TODO: facilitate multiple collection tags in array
+`// TODO: facilitate multiple collection tags in array`
 
-\$cl = 'rw';
+`\$cl = 'rw';`
 
-\$rawname = \$pf.\$cl.time().rand();
+`\$rawname = \$pf.\$cl.time().rand();`
 
-// Writes input to one file. Make sure path exist of it fails. Or use better
-checks :-)
+`// Writes input to one file. Make sure path exist of it fails. Or use better`
+`checks :-)`
 
-//writeData(\$input, 'C:/UwAmp/www/rawdata/'.\$rawname.\$xt);
+`//writeData(\$input, 'C:/UwAmp/www/rawdata/'.\$rawname.\$xt);`
 
-// send to MarkLogic
+`// send to MarkLogic`
 
-httpSender(\$input,\$rawname.\$xt,\$cl,\$ct);
+`httpSender(\$input,\$rawname.\$xt,\$cl,\$ct);`
 
-// Create array from incoming json. CHR(10) as splitter is specific character
-for Windows Dynatrace Purelytics stream?? Check splitter for Linux / OS
-independent.
+`// Create array from incoming json. CHR(10) as splitter is specific character`
+`for Windows Dynatrace Purelytics stream?? Check splitter for Linux / OS`
+`independent.`
 
-\$jsons = explode(CHR(10), \$input);
+`\$jsons = explode(CHR(10), \$input);`
 
-\$i = 0;
+`\$i = 0;`
 
-\$xt = '.json';
+`\$xt = '.json';`
 
-\$ct = 'application/json';
+`\$ct = 'application/json';`
 
-\$cl = 'data';
+`\$cl = 'data';`
 
-foreach (\$jsons as &\$json) {
+`foreach (\$jsons as &\$json) {`
 
-// Writes separate file for each line / json object. Make sure path exist or it
-fails. Or use better checks :-)
+`// Writes separate file for each line / json object. Make sure path exist or it`
+`fails. Or use better checks :-)`
 
-//writeData(\$json, 'C:/UwAmp/www/json/'.\$doc);
+`//writeData(\$json, 'C:/UwAmp/www/json/'.\$doc);`
 
-// send to (MarkLogic
+`// send to (MarkLogic`
 
-httpSender(\$json,\$rawname.\$cl.\$i.\$xt,\$cl,\$ct);
+`httpSender(\$json,\$rawname.\$cl.\$i.\$xt,\$cl,\$ct);`
 
-\$i++;
+`\$i++;`
 
-}
+`}`
 
-// change(d) default authentication for HTTP Server from digest to basic in
-MarkLogic
+`// change(d) default authentication for HTTP Server from digest to basic in`
+`MarkLogic`
 
-function httpSender(\$data,\$doc,\$cl,\$ct) {
+`function httpSender(\$data,\$doc,\$cl,\$ct) {`
 
-\$strlen = strlen(\$data);
+`\$strlen = strlen(\$data);`
 
-//TODO: only proceed if visitTag has value
+`//TODO: only proceed if visitTag has value`
 
-\$rgx = '/"visitTag":(.\*),"clientDetails":/';
+`\$rgx = '/"visitTag":(.\*),"clientDetails":/';`
 
-preg\_match(\$rgx, \$data, \$out);
+`preg\_match(\$rgx, \$data, \$out);`
 
-\$visitTag = str\_replace('"','',\$out[1]);
+`\$visitTag = str\_replace('"','',\$out[1]);`
 
-if (!((\$visitTag == '') \|\| (\$visitTag == 'null') \|\| (\$visitTag ==
-'undefined'))) {
+`if (!((\$visitTag == '') \|\| (\$visitTag == 'null') \|\| (\$visitTag ==`
+`'undefined'))) {`
 
-//\$trans =
-file\_get\_contents('http://127.0.0.1:18080/crm.php?name='.\$visitTag.'\&format=trans');
+`//\$trans =`
+`file\_get\_contents('http://127.0.0.1:18080/crm.php?name='.\$visitTag.'\&format=trans');`
 
-//DONE: moved HTTP GET to function insertCRM in crmenrich module in MarkLogic
+`//DONE: moved HTTP GET to function insertCRM in crmenrich module in MarkLogic`
 
-if (\$strlen \> 0) {
+`if (\$strlen \> 0) {`
 
-// use key 'http' even if you send the request to https://...
+`// use key 'http' even if you send the request to https://...`
 
-//\$url = 'http://127.0.0.1:8003/v1/documents?uri='.\$doc.'\&collection='.\$cl;
+`//\$url = 'http://127.0.0.1:8003/v1/documents?uri='.\$doc.'\&collection='.\$cl;`
 
-//\$url =
-'http://172.28.128.12:8040/v1/documents?uri='.\$doc.'\&collection='.\$cl.'&perm:puppy-role=read'.'&transform=crmenrich'.\$trans;
+`//\$url =`
+`'http://172.28.128.12:8040/v1/documents?uri='.\$doc.'\&collection='.\$cl.'&perm:puppy-role=read'.'&transform=crmenrich'.\$trans;`
 
-\$url =
-'http://172.28.128.12:8040/v1/documents?uri='.\$doc.'\&collection='.\$cl.'&perm:puppy-role=read'.'&transform=crmenrich&trans:name='.\$visitTag;
+`\$url =`
+`'http://172.28.128.12:8040/v1/documents?uri='.\$doc.'\&collection='.\$cl.'&perm:puppy-role=read'.'&transform=crmenrich&trans:name='.\$visitTag;`
 
-// PUT is required for MarkLogic REST API since ...?
+`// PUT is required for MarkLogic REST API since ...?`
 
-\$options = array(
+`\$options = array(`
 
-'http' =\> array(
+`'http' =\> array(`
 
-'header' =\> "Content-Length: ".\$strlen."\\r\\n".
+`'header' =\> "Content-Length: ".\$strlen."\\r\\n".`
 
-"Content-type: ".\$ct."\\r\\n".
+`"Content-type: ".\$ct."\\r\\n".`
 
-"Authorization: Basic ".base64\_encode("admin:admin")."\\r\\n",
+`"Authorization: Basic ".base64\_encode("admin:admin")."\\r\\n",`
 
-'method' =\> 'PUT',
+`'method' =\> 'PUT',`
 
-'content' =\> \$data,
+`'content' =\> \$data,`
 
-),
+`),`
 
-);
+`);`
 
-\$context = stream\_context\_create(\$options);
+`\$context = stream\_context\_create(\$options);`
 
-\$result = file\_get\_contents(\$url, false, \$context);
+`\$result = file\_get\_contents(\$url, false, \$context);`
 
-//if (\$result === FALSE) { /\* Handle error \*/ }
+`//if (\$result === FALSE) { /\* Handle error \*/ }`
 
-return var\_dump(\$result);
+`return var\_dump(\$result);`
 
-}
+`}`
 
-}
+`}`
 
-}
+`}`
 
-function writeData(\$fdata, \$fname) {
+`function writeData(\$fdata, \$fname) {`
 
-\$er = 'Could not create file: ';
+`\$er = 'Could not create file: ';`
 
-// no proper folder check yet so will die if folder does not exist
+`// no proper folder check yet so will die if folder does not exist`
 
-\$fh = fopen(\$fname, 'w') or die(\$er.\$fname);
+`\$fh = fopen(\$fname, 'w') or die(\$er.\$fname);`
 
-\$fwrite = fwrite(\$fh, \$fdata);
+`\$fwrite = fwrite(\$fh, \$fdata);`
 
-fclose(\$fh);
+`fclose(\$fh);`
 
-}
+`}`
 
-?\>
+`?\>`
 
 MLCP
 ====
 
 MLCP command to export database ‘puppy-contents’ to database archive:
 
-C:\\opt\\vagrant\\mlcp-8.0.6\\bin\\mlcp.bat export -host 172.28.128.12 -port
-8040 -username admin -password admin -mode local -output\_file\_path
-C:/temp/mldata -output\_type archive
+`C:\\opt\\vagrant\\mlcp-8.0.6\\bin\\mlcp.bat export -host 172.28.128.12 -port`
+`8040 -username admin -password admin -mode local -output\_file\_path`
+`C:/temp/mldata -output\_type archive`
 
 ![](media/c50c4070a13a1db5f943ce83688e41c5.c3b23e90)
 
 MLCP import command:
 
-C:\\opt\\vagrant\\mlcp-8.0.6\\bin\\mlcp.bat import -host 127.0.0.1 -port 8040
--username admin -password admin -mode local -input\_file\_type archive
--input\_file\_path C:/Temp/Dropbox/MarkLogic/mldata
+`C:\\opt\\vagrant\\mlcp-8.0.6\\bin\\mlcp.bat import -host 127.0.0.1 -port 8040`
+`-username admin -password admin -mode local -input\_file\_type archive`
+`-input\_file\_path C:/Temp/Dropbox/MarkLogic/mldata`
 
 # Appendix easyTravel and Dynatrace AppMon/UEM
 
@@ -870,68 +883,52 @@ from a click in the browser to code level detail.
 
 ## easyTravel User Journey
 
-| 1 Homepage  |   |
-|             |   |
-| 2 Login     |   |
-|             |   |
-| 3 Search    |   |
-|             |   |
-| 4 Select    |   |
-|             |   |
-| 5 Review    |   |
-|             |   |
-| 6 Payment   |   |
-|             |   |
-| 7 Finish    |   |
-
+1 Homepage
 ![](/taatuut/puppy/wiki/media/28eed7ba72b47d8db1f4042f96be3816.png)
 
+2 Login   
 ![](/taatuut/puppy/wiki/media/c9f399d7cd164318a6db68bcad23deac.png)
 
+3 Search  
 ![](/taatuut/puppy/wiki/media/a1b8c7e502a0282b2d7ff4f145d141a6.png)
 
+4 Select  
 ![](/taatuut/puppy/wiki/media/c10cec72c1dc7bbbc8ccbc383f77cd0d.png)
 
+5 Review  
 ![](/taatuut/puppy/wiki/media/4754f0a7f55b25f9e4486d38cf1c638a.png)
 
+6 Payment 
 ![](/taatuut/puppy/wiki/media/2867e438638058145de374a65538d2be.png)
 
+7 Finish  
 ![](/taatuut/puppy/wiki/media/b71632ccfd751fbfb7bd17f4edb49376.png)
 
 Dynatrace Client
 ----------------
 
-| 1 Transaction Flow                              |
-| ![Transaction Flow](/taatuut/puppy/wiki/media/0b75184589a8410aae074d01644678db.png) |
-|                                                 |
-| 2 Visits                                        |
-|                                                 |
-| 3 Find Barbara                                  |
-|                                                 |
-| 4 Drill down to User Action Purepaths           |
-|                                                 |
-| 5 User Action PurePath and Details              |
-|                                                 |
-| 6 Transaction Flow for single PurePath          |
-|                                                 |
-| 7 Drill down to PurePaths – code level detail   |
-|                                                 |
-| 8 Locate hotspot and decompile code on the fly  |
-|                                                 |
+1 Transaction Flow
+![Transaction Flow](/taatuut/puppy/wiki/media/0b75184589a8410aae074d01644678db.png) |
 
-
+2 Visits          
 ![](/taatuut/puppy/wiki/media/f15bd37ce80da4c4105f58370bdb6e17.png)
 
+3 Find Barbara    
 ![](/taatuut/puppy/wiki/media/673be2e1c9f855f19ff292817966b2f2.png)
 
+4 Drill down to User Action Purepaths
 ![](/taatuut/puppy/wiki/media/fe7af5744ea782e3379050a177e31e98.png)
 
+5 User Action PurePath and Details   
 ![](/taatuut/puppy/wiki/media/fa5038aa6a75f05001e4a50d4345f459.png)
 
+6 Transaction Flow for single PurePath
 ![](/taatuut/puppy/wiki/media/633783adb8f997c463d727efc930ab86.png)
 
+7 Drill down to PurePaths – code level detail
 ![](/taatuut/puppy/wiki/media/e059f19b447fac01f1dcc8cad76d4d3a.png)
 
+8 Locate hotspot and decompile code on the fly
 ![](/taatuut/puppy/wiki/media/7006b7c3d4f515fc791364843b2cea44.png)
 
 ## Real-time Streaming
