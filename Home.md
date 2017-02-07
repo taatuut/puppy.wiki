@@ -295,26 +295,47 @@ when ingesting in MarkLogic through REST API. URI to request CRM data is
 hardcoded, change if necessary.
 
 `function insertCRM(context, params, content)`
+
 `{`
+
 `var nameCRM = 'didnotgetname';`
+
 `if (context.inputType.search('json') \>= 0 && params) {`
+
 `var result = content.toObject();`
+
 `Object.keys(params).forEach(function(key) {`
+
 `result[key] = params[key];`
+
 `nameCRM = result[key];`
+
 `});`
+
 `var uriCRM =`
+
 `"http://192.168.56.1:18080/crm.php?name="+nameCRM+"\&amp;format=json";`
+
 `var objCRM = JSON.parse(fn.subsequence(xdmp.httpGet(uriCRM),2,1));`
+
 `for (var key in objCRM) {`
+
 `result[key] = unescape(objCRM[key]);`
+
 `}`
+
 `return result;`
+
 `} else {`
+
 `// Pass thru unchanged`
+
 `return content;`
+
 `}`
+
 `};`
+
 
 ### JS
 
