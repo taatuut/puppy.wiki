@@ -148,11 +148,9 @@ Use case: find ‘angry white man’.
 
 ![](/taatuut/puppy/wiki/media/d9513618a6ab719f947c43ede924b048.png)
 
-Overview of files created/modified
-==================================
+# Overview of files created/modified
 
-In ML Vagrant
--------------
+## In ML Vagrant
 
 Settings/changes relevant for Slush application:
 
@@ -160,51 +158,50 @@ vkbeautify-wrapper workaround
 
 Changed /vgtest/project.properties
 
-vm\_version=7.2
+`vm\_version=7.2`
 
-ml\_version=8
+`ml\_version=8`
 
-update\_os=true
+`update\_os=true`
 
-install\_dev\_tools=true
+`install\_dev\_tools=true`
 
 Useful commands:
 
-hostmanager
+`hostmanager`
 
-In the Slush generator MarkLogic/node project
----------------------------------------------
+## In the Slush generator MarkLogic/node project
 
 Slush generator command ‘slush marklogic-node puppy’ choices end up in
 local.json / local.properties.
 
 File local.json
 
-{
+`{`
 
-"app-name": "puppy",
+`"app-name": "puppy",`
 
-"ml-version": "8",
+`"ml-version": "8",`
 
-"ml-host": "localhost",
+`"ml-host": "localhost",`
 
-"ml-admin-user": "admin",
+`"ml-admin-user": "admin",`
 
-"ml-app-user": "puppy-user",
+`"ml-app-user": "puppy-user",`
 
-"ml-app-pass": "lwd\_8Y\~517wk\*Inat6o",
+`"ml-app-pass": "lwd\_8Y\~517wk\*Inat6o",`
 
-"ml-http-port": 8040,
+`"ml-http-port": 8040,`
 
-"node-port": 9070,
+`"node-port": 9070,`
 
-"guest-access": "false",
+`"guest-access": "false",`
 
-"disallow-updates": "false",
+`"disallow-updates": "false",`
 
-"appusers-only": "false"
+`"appusers-only": "false"`
 
-}
+`}`
 
 Option "guest-access": "false" gave issue with access to data, so set to false
 to enforce login with user with appropriate rights.
@@ -222,86 +219,72 @@ Angular resolution set to 1.4.4 with installation of ml-google-maps-ng.
 
 Changed file ‘ml-config.xml’ in /deploy
 
-Added range element indexes:
+Added range element indexes for:
+* country
+* region
+* continent
+* city
+* userExperience
+* income
 
-country
+`\<range-element-index\>`
 
-region
+`\<scalar-type\>int\</scalar-type\>`
 
-continent
+`\<collation/\>`
 
-city
+`\<namespace-uri/\>`
 
-userExperience
+`\<localname\>income\</localname\>`
 
-income
+`\<range-value-positions\>false\</range-value-positions\>`
 
-\<range-element-index\>
+`\<invalid-values\>reject\</invalid-values\>`
 
-\<scalar-type\>int\</scalar-type\>
-
-\<collation/\>
-
-\<namespace-uri/\>
-
-\<localname\>income\</localname\>
-
-\<range-value-positions\>false\</range-value-positions\>
-
-\<invalid-values\>reject\</invalid-values\>
-
-\</range-element-index\>
+`\</range-element-index\>`
 
 Added geospatial element indexes:
+* Location
 
-Location
+`\<geospatial-element-index\>`
 
-\<geospatial-element-index\>
+`\<namespace-uri/\>`
 
-\<namespace-uri/\>
+`\<localname\>location\</localname\>`
 
-\<localname\>location\</localname\>
+`\<coordinate-system\>wgs84\</coordinate-system\>`
 
-\<coordinate-system\>wgs84\</coordinate-system\>
+`\<point-format\>point\</point-format\>`
 
-\<point-format\>point\</point-format\>
+`\<range-value-positions\>false\</range-value-positions\>`
 
-\<range-value-positions\>false\</range-value-positions\>
+`\<invalid-values\>reject\</invalid-values\>`
 
-\<invalid-values\>reject\</invalid-values\>
-
-\</geospatial-element-index\>
+`\</geospatial-element-index\>`
 
 Changed file ‘all.xml’ in /rest-api/config/options
 
 Added constraints:
-
-Gender \<- based on CRM data
-
-Income \<- based on CRM data, with buckets
-
-UserExperience \<- based on Visitor data
-
-Continent \<- based on Visitor data
-
-Country \<- based on Visitor data
-
-Region \<- based on Visitor data
-
-City \<- based on Visitor data
+* Gender \<- based on CRM data
+* Income \<- based on CRM data, with buckets
+* UserExperience \<- based on Visitor data
+* Continent \<- based on Visitor data
+* Country \<- based on Visitor data
+* Region \<- based on Visitor data
+* City \<- based on Visitor data
 
 Edited constraint ‘Location’ to match data.
 
 Added element extract-document-data to extract User Experience and Visitor name
 for use in search results:
 
-\<extract-document-data selected="include"\>
+`\<extract-document-data selected="include"\>`
 
-\<extract-path\>/data/visitTag\</extract-path\>
+`\<extract-path\>/data/visitTag\</extract-path\>`
 
-\<extract-path\>/data/userExperience\</extract-path\>
+`\<extract-path\>/data/userExperience\</extract-path\>`
 
-\</extract-document-data\>
+`\</extract-document-data\>`
 
 ### sjs
 
@@ -311,46 +294,27 @@ Using function insertCRM to enrich Visitor data from the real-time JSON stream
 when ingesting in MarkLogic through REST API. URI to request CRM data is
 hardcoded, change if necessary.
 
-function insertCRM(context, params, content)
-
-{
-
-var nameCRM = 'didnotgetname';
-
-if (context.inputType.search('json') \>= 0 && params) {
-
-var result = content.toObject();
-
-Object.keys(params).forEach(function(key) {
-
-result[key] = params[key];
-
-nameCRM = result[key];
-
-});
-
-var uriCRM =
-"http://192.168.56.1:18080/crm.php?name="+nameCRM+"\&amp;format=json";
-
-var objCRM = JSON.parse(fn.subsequence(xdmp.httpGet(uriCRM),2,1));
-
-for (var key in objCRM) {
-
-result[key] = unescape(objCRM[key]);
-
-}
-
-return result;
-
-} else {
-
-// Pass thru unchanged
-
-return content;
-
-}
-
-};
+`function insertCRM(context, params, content)`
+`{`
+`var nameCRM = 'didnotgetname';`
+`if (context.inputType.search('json') \>= 0 && params) {`
+`var result = content.toObject();`
+`Object.keys(params).forEach(function(key) {`
+`result[key] = params[key];`
+`nameCRM = result[key];`
+`});`
+`var uriCRM =`
+`"http://192.168.56.1:18080/crm.php?name="+nameCRM+"\&amp;format=json";`
+`var objCRM = JSON.parse(fn.subsequence(xdmp.httpGet(uriCRM),2,1));`
+`for (var key in objCRM) {`
+`result[key] = unescape(objCRM[key]);`
+`}`
+`return result;`
+`} else {`
+`// Pass thru unchanged`
+`return content;`
+`}`
+`};`
 
 ### JS
 
@@ -358,27 +322,17 @@ Changed ‘route.config.js’ in /ui/app/route/
 
 Added:
 
-.state('root.mapview', {
-
-url: '/mapview',
-
-templateUrl: 'app/mapview/index.html',
-
-controller: 'MapviewCtrl',
-
-controllerAs: 'ctrl',
-
-navLabel: {
-
-text: 'Map',
-
-area: 'dashboard',
-
-navClass: 'fa-search'
-
-}
-
-})
+`.state('root.mapview', {`
+`url: '/mapview',`
+`templateUrl: 'app/mapview/index.html',`
+`controller: 'MapviewCtrl',`
+`controllerAs: 'ctrl',`
+`navLabel: {`
+`text: 'Map',`
+`area: 'dashboard',`
+`navClass: 'fa-search'`
+`}`
+`})`
 
 *Above changes are not used to display map.*
 
