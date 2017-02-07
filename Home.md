@@ -982,13 +982,3 @@ Real-time Streaming
 ![](media/b5d2d2317cdd10a279dc72d17813b10a.png)
 
 <http://172.28.128.12:8040/v1/documents?uri=/uem/rw1485852158866data7.json&collection=data&perm:puppy-role=read&transform=crmenrich&trans:name=demi>
-
-Contact information
-===================
-
-| [./media/image30.jpeg](./media/image30.jpeg) | **Emil Zegers** Solution Consultant Benelux [dynatrace.com](http://www.dynatrace.com/)  \|  [twitter](http://www.twitter.com/dynatrace)  \|  [LinkedIn](https://www.linkedin.com/company/dynatrace) **M: **+31 619929703 |
-|----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-
-
-~   cid:image003.jpg\@01D184E6.CBD651A0
-
