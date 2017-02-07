@@ -2,8 +2,6 @@
 title: Monitor easyTravel Customer Experience with Dynatrace and MarkLogic
 ---
 
-![https://community.dynatrace.com/community/download/attachments/45383742/easyTravel1.png?api=v2](media/69b1e3534b89c9903a5928dcf0def35d.png)
-
 Introduction
 ============
 
