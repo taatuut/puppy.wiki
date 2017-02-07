@@ -969,7 +969,7 @@ Dynatrace Client
 Real-time Streaming
 -------------------
 
-![](media/b979e5ba5d79ae947b2a3c9bf606cf2a.png)
+![](./media/b979e5ba5d79ae947b2a3c9bf606cf2a.png)
 
 <http://127.0.0.1:18080/savejson.php>
 
