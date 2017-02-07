@@ -1,5 +1,7 @@
 # Monitor easyTravel Customer Experience with Dynatrace and MarkLogic
 
+![](/taatuut/puppy/wiki/media/69b1e3534b89c9903a5928dcf0def35d.png)
+
 # Introduction
 
 As easyTravel, a travel agency with only online channels you are at the
